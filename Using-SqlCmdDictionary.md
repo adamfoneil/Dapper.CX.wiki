@@ -58,8 +58,9 @@ WHERE
     [Id]=@Id
 ```
 ## Merging
-In addition to [InsertAsync](https://github.com/adamosoftware/Postulate/blob/master/Postulate.Base/SqlCmdDictionary.cs#L96) and [UpdateAsync](https://github.com/adamosoftware/Postulate/blob/master/Postulate.Base/SqlCmdDictionary.cs#L102), SqlCmdDictionary offers a [MergeAsync](https://github.com/adamosoftware/Postulate/blob/master/Postulate.Base/SqlCmdDictionary.cs#L110) method to automatically perform an insert or update based on whether a record exists or not. To use this, you must indicate the primary key columns in the table being update by prefixing the columns with a hash sign **#** like this:
-```
+In addition to [InsertAsync](https://github.com/adamosoftware/Dapper.CX/blob/master/Dapper.CX.Base/Abstract/SqlCmdDictionary.cs#L98) and [UpdateAsync](https://github.com/adamosoftware/Dapper.CX/blob/master/Dapper.CX.Base/Abstract/SqlCmdDictionary.cs#L124), SqlCmdDictionary offers a [MergeAsync](https://github.com/adamosoftware/Dapper.CX/blob/master/Dapper.CX.Base/Abstract/SqlCmdDictionary.cs#L132) method to automatically perform an insert or update based on whether a record exists or not. To use this, you must indicate the primary key columns in the table being update by prefixing the columns with a hash sign **#** like this:
+
+```csharp
 using (var cn = GetConnection())
 {
     var id = await new SqlServerCmd("dbo.AnotherTable", "Id")
@@ -71,10 +72,12 @@ using (var cn = GetConnection())
     }.MergeAsync<int>(cn);
 }
 ```
+
 This will query for an existing record based on `FirstName` and `LastName` and perform an insert or update depending on whether the record exists or not.
 
-If you need to set select columns differently for inserts and updates, use the `onInsert` and `onUpdate` optional callbacks like this. This example sets a `DateCreated` or `DateModified` column based on whether an insert or update is happening.
-```
+If you need to set select columns differently for inserts and updates, use the `onSave` optional callback like this. This example sets a `DateCreated` or `DateModified` column based on whether an insert or update is happening.
+
+```csharp
 var cmd = new SqlServerCmd("dbo.Employee", "Id")
 {
     { "#OrganizationId", 1 },
@@ -85,12 +88,17 @@ var cmd = new SqlServerCmd("dbo.Employee", "Id")
 };
 
 var id = await cmd.MergeAsync<int>(cn, 
-    onInsert: (cmd) =>
+    onSave: (cmd, action) =>
     {
-        cmd["DateCreated"] = DateTime.Now;
-    }, onUpdate: (cmd) =>
-    {
-        cmd["DateModified"] = DateTime.Now;
+        switch (action)
+        {
+            case SaveAction.Insert:
+                cmd["DateCreated"] = DateTime.Now;
+                break;
+            case SaveAction.Update:
+                cmd["DateModified"] = DateTime.Now;
+                break;
+        }        
     });
 ```
 
