@@ -114,7 +114,7 @@ var cmd = new SqlServerCmd("dbo.Whatever", "Id")
 };
 ```
 
-This will generate a SQL statements like this:
+This will generate SQL INSERT and UPDATE statements like this:
 
 ```tsql
 INSERT INTO [dbo].[Whatever] (
