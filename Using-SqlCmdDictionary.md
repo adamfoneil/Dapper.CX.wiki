@@ -102,6 +102,35 @@ var id = await cmd.MergeAsync<int>(cn,
     });
 ```
 
+## Inserting inline SQL
+Sometimes you might need to insert a SQL expression into a command dictionary instead of a runtime value. Let's say you have a scalar database function you need to use inside of a command dictionary. You'd use the `SqlExpression` type like this:
+
+```csharp
+var cmd = new SqlServerCmd("dbo.Whatever", "Id")
+{
+    { "FirstName", "Adam" },
+    { "LastName", "O'Neil" },
+    { "DateCreated", new SqlExpression("getutcdate()") }
+};
+```
+
+This will generate a SQL statements like this:
+
+```tsql
+INSERT INTO [dbo].[Whatever] (
+    [FirstName], [LastName], [DateCreated]
+) VALUES (
+    @FirstName, @LastName, getutcdate()
+)
+
+UPDATE [dbo].[Whatever] SET
+    [FirstName]=@FirstName,
+    [LastName]=@LastName,
+    [DateCreated]=getutcdate()
+WHERE
+    [Id]=@id
+```
+
 ## Reusing Commands
 Sometimes, you may want to create a command that is reused with different parameters, in a loop for example. You can create a command with column names only, then get the `DbCommand` object appropriate to your platform -- SQL Server or MySQL -- and use the command object with different parameters. This would look something like this:
 ```
