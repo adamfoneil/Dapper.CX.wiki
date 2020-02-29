@@ -157,4 +157,6 @@ using (var cn = GetConnection())
     var cmd = await SqlServerCmd.FromTableSchemaAsync(cn, "dbo", "Whatever");
 }
 ```
-Note that there's an [overload](https://github.com/adamosoftware/Dapper.CX/blob/master/Dapper.CX.SqlServer/SqlServerCmd.cs#L21) that lets you specify your own key columns, in case the table you're updating doesn't have a primary key that your application would assume.
+Note that there's an [overload](https://github.com/adamosoftware/Dapper.CX/blob/master/Dapper.CX.SqlServer/SqlServerCmd.cs#L21) that lets you specify your own key columns.
+
+Lastly, you can also initialize a `SqlServerCmd` from a query using this [FromQueryAsync](https://github.com/adamosoftware/Dapper.CX/blob/master/Dapper.CX.SqlServer/SqlServerCmd.cs#L70) static method.
