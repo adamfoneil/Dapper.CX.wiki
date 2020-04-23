@@ -42,12 +42,12 @@ var w = new Widget()
 	Price = 23.4m
 };
 
-int widgetId = provider.Save(cn, w);
-
+int widgetId = await cn.SaveAsync(cn, w);
 var ct = new LoggedChangeTracker<Widget>("adamo", w);
+
 w.Price = 21.7m;
 w.TypeId = ids.Last();
-provider.SaveAsync(cn, w, ct).Wait();
+await cn.SaveAsync(w, ct);
 ```
 
 ![img](https://adamosoftware.blob.core.windows.net:443/images/change-tracking/change-tracking-text-lookup2.png)
