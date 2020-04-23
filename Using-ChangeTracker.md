@@ -31,3 +31,7 @@ await cn.SaveAsync(emp, ct);
 You can then query the `changes.ColumnHistory` table, and it would look like this:
 
 ![img](https://adamosoftware.blob.core.windows.net:443/images/change-tracking/column-history.png)
+
+For key columns that want to convert to text when changes are logged, implement interface [ITextLookup](https://github.com/adamosoftware/DbSchema.Attributes/blob/master/DbSchema.Attributes/Interfaces/ITextLookup.cs) on your model class. See example [here](https://github.com/adamosoftware/Dapper.CX/blob/master/Tests.ChangeTracking/Models/WidgetType.cs#L22).  The [integration test](https://github.com/adamosoftware/Dapper.CX/blob/master/Tests.ChangeTracking/LoggedChangeTracking.cs#L65) shows how the `Price` and `TypeId` properties of a model are updated. `TypeId` is a key column that is translated to a text value when changes are logged. After running the test, you see that the `TypeId` shows the text values instead of the numeric Ids:
+
+![img](https://adamosoftware.blob.core.windows.net:443/images/change-tracking/change-tracking-text-lookup.png)
