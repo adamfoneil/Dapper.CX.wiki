@@ -16,4 +16,18 @@ You can go a step further and log `ChangeTracker<T>` instances to keep a persist
 
 ## Using Dapper.CX.ChangeTracking
 
-To log changes in your database to a table, install package **Dapper.CX.ChangeTracking**, and use [LoggedChangeTracker](https://github.com/adamosoftware/Dapper.CX/blob/master/Dapper.CX.ChangeTracking/LoggedChangeTracker.cs) instead of the regular `ChangeTracker<T>`. The first time you use `LoggedChangeTracker<T>` it will create two tables in your database under a `changes` schema: [RowVersion](https://github.com/adamosoftware/Dapper.CX/blob/master/Dapper.CX.ChangeTracking/Models/RowVersion.cs) and [ColumnHistory](https://github.com/adamosoftware/Dapper.CX/blob/master/Dapper.CX.ChangeTracking/Models/ColumnHistory.cs).
+To log changes in your database to a table, install package [Dapper.CX.ChangeTracking](https://www.nuget.org/packages/Dapper.CX.ChangeTracking), and use [LoggedChangeTracker](https://github.com/adamosoftware/Dapper.CX/blob/master/Dapper.CX.ChangeTracking/LoggedChangeTracker.cs) instead of the regular `ChangeTracker<T>`. The first time you use `LoggedChangeTracker<T>` it will create two tables in your database under a `changes` schema: [RowVersion](https://github.com/adamosoftware/Dapper.CX/blob/master/Dapper.CX.ChangeTracking/Models/RowVersion.cs) and [ColumnHistory](https://github.com/adamosoftware/Dapper.CX/blob/master/Dapper.CX.ChangeTracking/Models/ColumnHistory.cs).
+
+Use `LoggedChangeTracker<T>` almost exactly as you would an ordinary `ChangeTracker<T>`. The difference is that you must pass a user name that the current changes are done by. Adapting the example above from an [integration test](https://github.com/adamosoftware/Dapper.CX/blob/master/Tests.ChangeTracking/LoggedChangeTracking.cs#L32) from the repo, it would look like this for the user `adamo`:
+
+```csharp
+var emp = await cn.GetAsync<Employee>(id);
+var ct = new LoggedChangeTracker<Employee>("adamo", emp);
+
+emp.FirstName = "Javad";
+emp.Status = Status.Inactive;
+await cn.SaveAsync(emp, ct);
+```
+You can then query the `changes.ColumnHistory` table, and it would look like this:
+
+![img](https://adamosoftware.blob.core.windows.net:443/images/change-tracking/column-history.png)
