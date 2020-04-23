@@ -37,9 +37,9 @@ For key columns that want to convert to text when changes are logged, implement 
 ```csharp
 var w = new Widget()
 {
-	Description = "this new thing",
-	TypeId = ids.First(),
-	Price = 23.4m
+    Description = "this new thing",
+    TypeId = ids.First(),
+    Price = 23.4m
 };
 
 int widgetId = await cn.SaveAsync(cn, w);
