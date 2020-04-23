@@ -1,0 +1,1 @@
+Use [ChangeTracker](https://github.com/adamosoftware/Dapper.CX/blob/master/Dapper.CX.Base/Classes/ChangeTracker.cs) to cause `Update*` and `Merge*` methods to update changed properties only. `ChangeTracker<T>` has no effect during inserts.
