@@ -1,4 +1,4 @@
-Use [ChangeTracker](https://github.com/adamosoftware/Dapper.CX/blob/master/Dapper.CX.Base/Classes/ChangeTracker.cs) to cause `Update*` and `Merge*` methods to update changed properties only. `ChangeTracker<T>` has no effect during inserts. Here's a simple usage. Some context has been omitted to keep the example short:
+Use [ChangeTracker](https://github.com/adamosoftware/Dapper.CX/blob/master/Dapper.CX.Base/Classes/ChangeTracker.cs) as an optional argument with `Update*` and `Merge*` methods to update changed properties only. `ChangeTracker<T>` has no effect during inserts. Here's a simple usage. Some context has been omitted to keep the example short:
 
 ```csharp
 var emp = await cn.GetAsync<Employee>(id);
