@@ -1,16 +1,7 @@
 Use [ChangeTracker](https://github.com/adamosoftware/Dapper.CX/blob/master/Dapper.CX.Base/Classes/ChangeTracker.cs) as an optional argument with `Save*`, `Update*` and `Merge*` methods to update changed properties only. `ChangeTracker<T>` has no effect during inserts. Here's a simple usage. Some context has been omitted to keep the example short:
 
 ```csharp
-var emp = new Employee()
-{
-    LastName = "Herbert",
-    FirstName = "Yavad",
-    HireDate = new DateTime(1990, 1, 1),
-    IsExempt = true,
-    Status = Status.Active
-};
-await cn.SaveAsync(emp);
-
+var emp = await cn.GetAsync<Employee>(id);
 var ct = new ChangeTracker<Employee>(emp);
 
 emp.Type = "whatever";
@@ -30,7 +21,15 @@ To log changes in your database to a table, install package [Dapper.CX.ChangeTra
 Use `LoggedChangeTracker<T>` almost exactly as you would an ordinary `ChangeTracker<T>`. The difference is that you must pass a user name that the current changes are done by, and you must use the async crud methods `SaveAsync`, `UpdateAsync`, or `MergeAsync` that accept a `ChangeTracker<T>` argument. (Sync methods are not supported.) Adapting the example above from an [integration test](https://github.com/adamosoftware/Dapper.CX/blob/master/Tests.ChangeTracking/LoggedChangeTracking.cs#L32) from the repo, it would look like this for the user `adamo`:
 
 ```csharp
-var emp = await cn.GetAsync<Employee>(id);
+var emp = new Employee()
+{
+    LastName = "Herbert",
+    FirstName = "Yavad",
+    HireDate = new DateTime(1990, 1, 1),
+    IsExempt = true,
+    Status = Status.Active
+};
+await cn.SaveAsync(emp);
 var ct = new LoggedChangeTracker<Employee>("adamo", emp);
 
 emp.FirstName = "Javad";
