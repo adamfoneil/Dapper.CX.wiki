@@ -24,6 +24,8 @@ These are the core Crud methods, which get surfaced through extension methods vi
   (IDbConnection connection, TModel model, [ [ChangeTracker&lt;TModel&gt;](https://github.com/adamosoftware/Dapper.CX/blob/master/Dapper.CX.Base/Classes/ChangeTracker.cs#L10) changeTracker ], [ Action&lt;TModel, SaveAction&gt; onSave ], [ IDbTransaction txn ])
 
 ## Overloads
+These are some overloads that I imported from [Postulate](https://github.com/adamosoftware/Postulate) for compatiblity.
+
 - Task&lt;TIdentity&gt; [SaveAsync](https://github.com/adamosoftware/Dapper.CX/blob/master/Dapper.CX.Base/Abstract/SqlCrudProvider_Compatibility.cs#L16)&lt;TModel&gt;
   (IDbConnection connection, TModel object, params string[] columnNames)
 - Task [UpdateAsync](https://github.com/adamosoftware/Dapper.CX/blob/master/Dapper.CX.Base/Abstract/SqlCrudProvider_Compatibility.cs#L34)&lt;TModel&gt;
@@ -32,6 +34,8 @@ These are the core Crud methods, which get surfaced through extension methods vi
   (IDbConnection connection, TModel object, params Expression&lt;Func&lt;TModel, object&gt;&gt;[] setColumns)
 
 ## Sync methods
+I was initially not going to support synchronous methods, but I got yelled at for that, so I added them.
+
 - void [Delete](https://github.com/adamosoftware/Dapper.CX/blob/master/Dapper.CX.Base/Abstract/SqlCrudProvider_Sync.cs#L29)&lt;TIdentity&gt;
   (IDbConnection connection, TIdentity id, [ IDbTransaction txn ])
 - TModel [Get](https://github.com/adamosoftware/Dapper.CX/blob/master/Dapper.CX.Base/Abstract/SqlCrudProvider_Sync.cs#L17)&lt;TIdentity&gt;
