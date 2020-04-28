@@ -8,22 +8,6 @@ These are the core Crud methods, which get surfaced through extension methods vi
   (IDbConnection connection, object criteria, [ IDbTransaction txn ])
 - Task&lt;TModel&gt; [GetAsync](https://github.com/adamosoftware/Dapper.CX/blob/master/Dapper.CX.Base/Abstract/SqlCrudProvider.cs#L52)&lt;TIdentity&gt;
   (IDbConnection connection, TIdentity identity, [ IDbTransaction txn ])
-- string [GetDeleteStatement](https://github.com/adamosoftware/Dapper.CX/blob/master/Dapper.CX.Base/Abstract/SqlCrudProvider.cs#L345)
-  (Type modelType)
-- TIdentity [GetIdentity](https://github.com/adamosoftware/Dapper.CX/blob/master/Dapper.CX.Base/Abstract/SqlCrudProvider.cs#L38)&lt;TModel&gt;
-  (TModel model)
-- string [GetInsertStatement](https://github.com/adamosoftware/Dapper.CX/blob/master/Dapper.CX.Base/Abstract/SqlCrudProvider.cs#L288)
-  (Type modelType, [ IEnumerable&lt;string&gt; columnNames ], [ bool getIdentity ])
-- string [GetQuerySingleStatement](https://github.com/adamosoftware/Dapper.CX/blob/master/Dapper.CX.Base/Abstract/SqlCrudProvider.cs#L235)
-  (Type modelType)
-- string [GetQuerySingleWhereStatement](https://github.com/adamosoftware/Dapper.CX/blob/master/Dapper.CX.Base/Abstract/SqlCrudProvider.cs#L251)
-  (Type modelType, object criteria)
-- string [GetQuerySingleWhereStatement](https://github.com/adamosoftware/Dapper.CX/blob/master/Dapper.CX.Base/Abstract/SqlCrudProvider.cs#L258)
-  (Type modelType, IEnumerable&lt;string&gt; propertyNames)
-- string [GetQuerySingleWhereStatement](https://github.com/adamosoftware/Dapper.CX/blob/master/Dapper.CX.Base/Abstract/SqlCrudProvider.cs#L282)
-  (Type modelType, IEnumerable&lt;PropertyInfo&gt; properties)
-- string [GetUpdateStatement](https://github.com/adamosoftware/Dapper.CX/blob/master/Dapper.CX.Base/Abstract/SqlCrudProvider.cs#L301)
-  ([ [ChangeTracker&lt;TModel&gt;](https://github.com/adamosoftware/Dapper.CX/blob/master/Dapper.CX.Base/Classes/ChangeTracker.cs#L10) changeTracker ], [ IEnumerable&lt;string&gt; columnNames ])
 - Task&lt;TModel&gt; [GetWhereAsync](https://github.com/adamosoftware/Dapper.CX/blob/master/Dapper.CX.Base/Abstract/SqlCrudProvider.cs#L62)
   (IDbConnection connection, object criteria, [ IDbTransaction txn ])
 - Task&lt;TIdentity&gt; [InsertAsync](https://github.com/adamosoftware/Dapper.CX/blob/master/Dapper.CX.Base/Abstract/SqlCrudProvider.cs#L136)&lt;TModel&gt;
@@ -64,3 +48,23 @@ These are the core Crud methods, which get surfaced through extension methods vi
   (IDbConnection connection, TModel object, IDbTransaction txn, params Expression&lt;Func&lt;TModel, object&gt;&gt;[] setColumns)
 - void [Update](https://github.com/adamosoftware/Dapper.CX/blob/master/Dapper.CX.Base/Abstract/SqlCrudProvider_Sync.cs#L95)&lt;TModel&gt;
   (IDbConnection connection, TModel object, params Expression&lt;Func&lt;TModel, object&gt;&gt;[] setColumns)
+
+## Helpers
+These methods aren't surfaced as extension methods, but they are public for some reason I don't exactly remember.
+
+- string [GetDeleteStatement](https://github.com/adamosoftware/Dapper.CX/blob/master/Dapper.CX.Base/Abstract/SqlCrudProvider.cs#L345)
+  (Type modelType)
+- TIdentity [GetIdentity](https://github.com/adamosoftware/Dapper.CX/blob/master/Dapper.CX.Base/Abstract/SqlCrudProvider.cs#L38)&lt;TModel&gt;
+  (TModel model)
+- string [GetInsertStatement](https://github.com/adamosoftware/Dapper.CX/blob/master/Dapper.CX.Base/Abstract/SqlCrudProvider.cs#L288)
+  (Type modelType, [ IEnumerable&lt;string&gt; columnNames ], [ bool getIdentity ])
+- string [GetQuerySingleStatement](https://github.com/adamosoftware/Dapper.CX/blob/master/Dapper.CX.Base/Abstract/SqlCrudProvider.cs#L235)
+  (Type modelType)
+- string [GetQuerySingleWhereStatement](https://github.com/adamosoftware/Dapper.CX/blob/master/Dapper.CX.Base/Abstract/SqlCrudProvider.cs#L251)
+  (Type modelType, object criteria)
+- string [GetQuerySingleWhereStatement](https://github.com/adamosoftware/Dapper.CX/blob/master/Dapper.CX.Base/Abstract/SqlCrudProvider.cs#L258)
+  (Type modelType, IEnumerable&lt;string&gt; propertyNames)
+- string [GetQuerySingleWhereStatement](https://github.com/adamosoftware/Dapper.CX/blob/master/Dapper.CX.Base/Abstract/SqlCrudProvider.cs#L282)
+  (Type modelType, IEnumerable&lt;PropertyInfo&gt; properties)
+- string [GetUpdateStatement](https://github.com/adamosoftware/Dapper.CX/blob/master/Dapper.CX.Base/Abstract/SqlCrudProvider.cs#L301)
+  ([ [ChangeTracker&lt;TModel&gt;](https://github.com/adamosoftware/Dapper.CX/blob/master/Dapper.CX.Base/Classes/ChangeTracker.cs#L10) changeTracker ], [ IEnumerable&lt;string&gt; columnNames ])
