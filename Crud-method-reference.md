@@ -18,13 +18,13 @@ These are the core Crud methods, which get surfaced through extension methods vi
  (IDbConnection connection, TModel model, [ [ChangeTracker<TModel>](https://github.com/adamosoftware/Dapper.CX/blob/master/Dapper.CX.Base/Classes/ChangeTracker.cs#L10) changeTracker ], [ IDbTransaction txn ], [ IUserBase user ])
 - Task\<TIdentity\> [InsertAsync](https://github.com/adamosoftware/Dapper.CX/blob/master/Dapper.CX.Base/Abstract/SqlCrudProvider.cs#L132)<TModel>
  (IDbConnection connection, TModel model, [ bool getIdentity ], [ IDbTransaction txn ], [ IUserBase user ])
-- Task [UpdateAsync](https://github.com/adamosoftware/Dapper.CX/blob/master/Dapper.CX.Base/Abstract/SqlCrudProvider.cs#L156)<TModel>
+- Task [UpdateAsync](https://github.com/adamosoftware/Dapper.CX/blob/master/Dapper.CX.Base/Abstract/SqlCrudProvider.cs#L175)<TModel>
  (IDbConnection connection, TModel model, [ [ChangeTracker<TModel>](https://github.com/adamosoftware/Dapper.CX/blob/master/Dapper.CX.Base/Classes/ChangeTracker.cs#L10) changeTracker ], [ IDbTransaction txn ], [ IUserBase user ])
-- Task [DeleteAsync](https://github.com/adamosoftware/Dapper.CX/blob/master/Dapper.CX.Base/Abstract/SqlCrudProvider.cs#L191)<TIdentity>
+- Task [DeleteAsync](https://github.com/adamosoftware/Dapper.CX/blob/master/Dapper.CX.Base/Abstract/SqlCrudProvider.cs#L212)<TIdentity>
  (IDbConnection connection, TIdentity id, [ IDbTransaction txn ], [ IUserBase user ])
-- Task\<bool\> [ExistsAsync](https://github.com/adamosoftware/Dapper.CX/blob/master/Dapper.CX.Base/Abstract/SqlCrudProvider.cs#L213)<TIdentity>
+- Task\<bool\> [ExistsAsync](https://github.com/adamosoftware/Dapper.CX/blob/master/Dapper.CX.Base/Abstract/SqlCrudProvider.cs#L256)<TIdentity>
  (IDbConnection connection, TIdentity id, [ IDbTransaction txn ])
-- Task\<bool\> [ExistsWhereAsync](https://github.com/adamosoftware/Dapper.CX/blob/master/Dapper.CX.Base/Abstract/SqlCrudProvider.cs#L219)
+- Task\<bool\> [ExistsWhereAsync](https://github.com/adamosoftware/Dapper.CX/blob/master/Dapper.CX.Base/Abstract/SqlCrudProvider.cs#L262)
  (IDbConnection connection, object criteria, [ IDbTransaction txn ])
 
 # Dapper.CX.Abstract.SqlCrudProvider [SqlCrudProvider_Compatibility.cs](https://github.com/adamosoftware/Dapper.CX/blob/master/Dapper.CX.Base/Abstract/SqlCrudProvider_Compatibility.cs)
