@@ -67,5 +67,3 @@ await cn.SaveAsync(w, ct);
 ```
 
 ![img](https://adamfoneil.blob.core.windows.net:443/images/change-tracking/change-tracking-text-lookup2.png)
-
-hello

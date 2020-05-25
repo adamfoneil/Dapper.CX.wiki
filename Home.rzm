@@ -17,3 +17,5 @@ My feeling is that Entity Framework is not simple enough, and is too easy to do 
 There may come a day when relational databases are obsolete, but I feel that's a long way off. There are great things happening with Cosmos DB, for instance. I do look forward to a time when we don't need any kind of ORM layer, and something like Cosmos DB does everything better than relational databases today. I think that is still a ways off, though. Therefore, in the meantime I say embrace your RDBMS if you're using one, and use a straightforward CRUD library for data access.
 
 PS. My feelings about general-purpose queries and Linq are a different discussion. That's why I have my [Dapper.QX](https://github.com/adamfoneil/Dapper.QX) library, since I don't believe Linq works as a total SQL replacement. I love and use Linq for many things, just not as a total SQL replacement.
+
+hello
