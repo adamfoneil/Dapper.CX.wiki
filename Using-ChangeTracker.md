@@ -40,9 +40,9 @@ await cn.SaveAsync(emp, ct);
 ```
 You can then query the `changes.ColumnHistory` table, and it would look like this:
 
-![img](https://adamfoneil.blob.core.windows.net:443/images/change-tracking/column-history.png)
+![img](https://adamosoftware.blob.core.windows.net:443/images/change-tracking/column-history.png)
 
-For key columns that want to convert to text when changes are logged, implement interface [ITextLookup](https://github.com/adamfoneil/DbSchema.Attributes/blob/master/DbSchema.Attributes/Interfaces/ITextLookup.cs) on your model class. See example [here](https://github.com/adamosoftware/Dapper.CX/blob/master/Tests.ChangeTracking/Models/WidgetType.cs#L12).  The [integration test](https://github.com/adamfoneil/Dapper.CX/blob/master/Tests.ChangeTracking/LoggedChangeTracking.cs#L65) shows how the `Price` and `TypeId` properties of a model are updated. `TypeId` is a key column that is translated to a text value when changes are logged. After running the test, you see that the `TypeId` shows the text values `this` and `other` instead of the numeric Ids. A change in the `Price` property is also logged.
+For key columns that want to convert to text when changes are logged, implement interface [ITextLookup](https://github.com/adamfoneil/DbSchema.Attributes/blob/master/DbSchema.Attributes/Interfaces/ITextLookup.cs) on your model class. See example [here](https://github.com/adamfoneil/Dapper.CX/blob/master/Tests.ChangeTracking/Models/WidgetType.cs#L12).  The [integration test](https://github.com/adamfoneil/Dapper.CX/blob/master/Tests.ChangeTracking/LoggedChangeTracking.cs#L65) shows how the `Price` and `TypeId` properties of a model are updated. `TypeId` is a key column that is translated to a text value when changes are logged. After running the test, you see that the `TypeId` shows the text values `this` and `other` instead of the numeric Ids. A change in the `Price` property is also logged.
 
 ```csharp
 var ids = new HashSet<int>();
@@ -66,4 +66,4 @@ w.TypeId = ids.Last();
 await cn.SaveAsync(w, ct);
 ```
 
-![img](https://adamfoneil.blob.core.windows.net:443/images/change-tracking/change-tracking-text-lookup2.png)
+![img](https://adamosoftware.blob.core.windows.net:443/images/change-tracking/change-tracking-text-lookup2.png)
