@@ -2,3 +2,4 @@ I originally envisioned Dapper.CX as a set of `IDbConnection` extension methods 
 
 I'll go through my [BlazorServerDemo](https://github.com/adamfoneil/BlazorServerDemo) project as an example.
 
+[topic in progress]
