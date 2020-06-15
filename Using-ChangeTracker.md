@@ -66,4 +66,4 @@ w.TypeId = ids.Last();
 await cn.SaveAsync(w, ct);
 ```
 
-![img](https://adamosoftware.blob.core.windows.net:443/images/change-tracking/change-tracking-text-lookup2.png)
+![img](https://adamosoftware.blob.core.windows.net/images/change-tracking/change-tracking-text-lookup2.png)
