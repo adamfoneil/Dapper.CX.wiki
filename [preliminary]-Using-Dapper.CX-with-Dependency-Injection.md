@@ -6,7 +6,7 @@ To use Dapper.CX as an injected service, follow these steps:
 
 3. Add a service to your project that derives from abstract class [DbUserClaimsConverter\<TUser\>](https://github.com/adamfoneil/Dapper.CX/blob/service-improvements/Dapper.CX.SqlServer.AspNetCore/Services/DbUserClaimsConverter.cs). This used to convert your user profile model class to a set of claims that map onto it. Example: [UserProfileClaimsConverter](https://github.com/adamfoneil/Dapper.CX/blob/service-improvements/SampleApp.RazorPages/Services/UserProfileClaimsConverter.cs)
 
-4. Add a service to your project that derives from [DbUserClaimsFactory\<TUser\>](https://github.com/adamfoneil/Dapper.CX/blob/service-improvements/Dapper.CX.SqlServer.AspNetCore/Services/DbUserClaimsFactory.cs). Example: [UserProfileClaimsFactory](https://github.com/adamfoneil/Dapper.CX/blob/service-improvements/SampleApp.RazorPages/Services/UserProfileClaimsFactory.cs). This is used when adding identity during your application startup, like this:
+4. Add a service to your project that derives from [DbUserClaimsFactory\<TUser\>](https://github.com/adamfoneil/Dapper.CX/blob/service-improvements/Dapper.CX.SqlServer.AspNetCore/Services/DbUserClaimsFactory.cs). Example: [UserProfileClaimsFactory](https://github.com/adamfoneil/Dapper.CX/blob/service-improvements/SampleApp.RazorPages/Services/UserProfileClaimsFactory.cs). This is used when adding identity during your application startup. This uses the `DbUserclaimsFactory<TUser>` class you created in step 3, and allows Identity to generate your desired claims when users log in.
 
 ```csharp
 services
@@ -14,3 +14,14 @@ services
     .AddEntityFrameworkStores<ApplicationDbContext>()
     .AddClaimsPrincipalFactory<UserProfileClaimsFactory>();
 ```
+
+5. Use the [AddDaperCX](https://github.com/adamfoneil/Dapper.CX/blob/service-improvements/Dapper.CX.SqlServer.AspNetCore/CrudServiceExtensions.cs#L12) extension method in your application startup, like this:
+
+```csharp
+services.AddDapperCX(
+    connectionString, 
+    () => new UserProfileClaimsConverter(connectionString), 
+    (id) => Convert.ToInt32(id));
+```
+
+With this call, 
