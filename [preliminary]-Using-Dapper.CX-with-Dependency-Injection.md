@@ -18,7 +18,12 @@ services
 5. Use the [AddDaperCX](https://github.com/adamfoneil/Dapper.CX/blob/service-improvements/Dapper.CX.SqlServer.AspNetCore/CrudServiceExtensions.cs#L12) extension method in your application startup, like this [example](https://github.com/adamfoneil/Dapper.CX/blob/service-improvements/SampleApp.RazorPages/Startup.cs#L38):
 
 ```csharp
-services.AddDapperCX(connectionString, (id) => Convert.ToInt32(id), () => new UserProfileClaimsConverter(connectionString));
+services.AddDapperCX(
+    connectionString, 
+    (id) => Convert.ToInt32(id), 
+    () => new UserProfileClaimsConverter(connectionString));
 ```
 
 The `AddDapperCX` extension method accepts a database connection string, a delegate that returns your identity column type of choice (-- currently `int` and `long` are supported), and lastly a factory that instantiates your `DbUserClaimsConverter<TUser>` that you created in step 3 above.
+
+Now, you can inject the Dapper.CX `SqlServerCrudService<TIdentity, TUser>` into your pages or components as per this [example](https://github.com/adamfoneil/Dapper.CX/blob/service-improvements/SampleApp.RazorPages/BasePageModel.cs#L12). Here, I use a read-only property `Data` as the accessor for all CRUD operations. `SqlServerCrudService` derives from [SqlCrudService](https://github.com/adamfoneil/Dapper.CX/blob/service-improvements/Dapper.CX.Base/Abstract/SqlCrudService.cs). Learn more here.
