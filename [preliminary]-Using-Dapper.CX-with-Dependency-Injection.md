@@ -1,3 +1,5 @@
+Most of the work setting up Dapper.CX for use with dependency injection involves creating a couple components that allow ASP.NET Identity to integrate with the Dapper.CX service.
+
 To use Dapper.CX as an injected service, follow these steps:
 
 1. Add a model class to your project that implements [IUserBase](https://github.com/adamfoneil/Models/blob/master/Models/Interfaces/ITenantUser.cs#L5). Example: [UserProfile](https://github.com/adamfoneil/Dapper.CX/blob/service-improvements/SampleApp.Models/UserProfile.cs).
