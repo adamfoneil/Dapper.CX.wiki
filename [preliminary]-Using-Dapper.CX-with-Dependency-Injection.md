@@ -1,4 +1,6 @@
-Most of the work setting up Dapper.CX for use with dependency injection involves creating a couple components that allow ASP.NET Identity to integrate with the Dapper.CX service.
+Most of the work setting up Dapper.CX for use with dependency injection involves creating components that allow ASP.NET Identity to integrate with your user profile model class in a scalable way. Just about any application you create will require authentication, and you'll have a model class in your application that represents users. What you want to avoid, however, is querying the user profile model from your database with every page view. A more scalable solution is to query user properties once during login, and to capture the profile data as a set of [Claims](https://docs.microsoft.com/en-us/aspnet/core/security/authorization/claims?view=aspnetcore-3.1). In turn, Dapper.CX converts these Claims into your user profile model so you have strong-typed access to user profile data.
+
+The procedure outlined below describes how to enable your user profile model properties to be used as Claims
 
 To use Dapper.CX as an injected service, follow these steps:
 
