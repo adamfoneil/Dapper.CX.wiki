@@ -26,4 +26,18 @@ services.AddDapperCX(
 
 The `AddDapperCX` extension method accepts a database connection string, a delegate that returns your identity column type of choice (-- currently `int` and `long` are supported), and lastly a factory that instantiates your `DbUserClaimsConverter<TUser>` that you created in step 3 above.
 
-Now, you can inject the Dapper.CX `SqlServerCrudService<TIdentity, TUser>` into your pages or components as per this [example](https://github.com/adamfoneil/Dapper.CX/blob/service-improvements/SampleApp.RazorPages/BasePageModel.cs#L12). Here, I use a read-only property `Data` as the accessor for all CRUD operations. `SqlServerCrudService` derives from [SqlCrudService](https://github.com/adamfoneil/Dapper.CX/blob/service-improvements/Dapper.CX.Base/Abstract/SqlCrudService.cs). Learn more [here](https://github.com/adamfoneil/Dapper.CX/wiki/%5Bpreliminary%5D-SqlCrudService-reference).
+Now, you can inject the Dapper.CX `SqlServerCrudService<TIdentity, TUser>` into your pages or components as per this [example](https://github.com/adamfoneil/Dapper.CX/blob/service-improvements/SampleApp.RazorPages/BasePageModel.cs#L12).
+
+```csharp
+public class BasePageModel : PageModel
+{
+    public BasePageModel(SqlServerCrudService<int, UserProfile> data)
+    {
+        Data = data;
+    }
+
+    public SqlServerCrudService<int, UserProfile> Data { get; }
+}
+```
+
+Here, I use a read-only property `Data` as the accessor for all CRUD operations. `SqlServerCrudService` derives from [SqlCrudService](https://github.com/adamfoneil/Dapper.CX/blob/service-improvements/Dapper.CX.Base/Abstract/SqlCrudService.cs). Learn more [here](https://github.com/adamfoneil/Dapper.CX/wiki/%5Bpreliminary%5D-SqlCrudService-reference).
