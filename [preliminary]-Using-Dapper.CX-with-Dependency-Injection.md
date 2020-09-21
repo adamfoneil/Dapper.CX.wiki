@@ -40,4 +40,4 @@ public class BasePageModel : PageModel
 }
 ```
 
-Here, I use a read-only property `Data` as the accessor for all CRUD operations. `SqlServerCrudService` derives from [SqlCrudService](https://github.com/adamfoneil/Dapper.CX/blob/service-improvements/Dapper.CX.Base/Abstract/SqlCrudService.cs). Learn more [here](https://github.com/adamfoneil/Dapper.CX/wiki/%5Bpreliminary%5D-SqlCrudService-reference).
+Here, I use a read-only property `Data` as the accessor for all CRUD operations. The [DapperCX](https://github.com/adamfoneil/Dapper.CX/blob/service-improvements/Dapper.CX.SqlServer/Services/DapperCX.cs) class derives from [SqlCrudService](https://github.com/adamfoneil/Dapper.CX/blob/service-improvements/Dapper.CX.Base/Abstract/SqlCrudService.cs). Learn more [here](https://github.com/adamfoneil/Dapper.CX/wiki/%5Bpreliminary%5D-SqlCrudService-reference).
