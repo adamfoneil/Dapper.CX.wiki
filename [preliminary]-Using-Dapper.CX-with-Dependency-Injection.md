@@ -36,7 +36,7 @@ public class BasePageModel : PageModel
         Data = data;
     }
 
-    public SqlServerCrudService<int, UserProfile> Data { get; }
+    public DapperCX<int, UserProfile> Data { get; }
 }
 ```
 
