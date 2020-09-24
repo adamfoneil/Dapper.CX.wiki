@@ -42,4 +42,6 @@ public class BasePageModel : PageModel
 }
 ```
 
-Here, I use a read-only property `Data` as the accessor for all CRUD operations. The [DapperCX](https://github.com/adamfoneil/Dapper.CX/blob/master/Dapper.CX.SqlServer/Services/DapperCX.cs) class derives from [SqlCrudService](https://github.com/adamfoneil/Dapper.CX/blob/master/Dapper.CX.Base/Abstract/SqlCrudService.cs). CRUD method reference is [here](https://github.com/adamfoneil/Dapper.CX/wiki/SqlCrudService-reference).
+Here, I use a read-only property `Data` as the accessor for all CRUD operations. The [DapperCX](https://github.com/adamfoneil/Dapper.CX/blob/master/Dapper.CX.SqlServer/Services/DapperCX.cs) class derives from [SqlCrudService](https://github.com/adamfoneil/Dapper.CX/blob/master/Dapper.CX.Base/Abstract/SqlCrudService.cs). CRUD method reference is [here](https://github.com/adamfoneil/Dapper.CX/wiki/SqlCrudService-reference). Here are more examples of this in use in the Sample App:
+
+- [Items page backend](https://github.com/adamfoneil/Dapper.CX/blob/master/SampleApp.RazorPages/Pages/Items.cshtml.cs), [Razor](https://github.com/adamfoneil/Dapper.CX/blob/master/SampleApp.RazorPages/Pages/Items.cshtml)
