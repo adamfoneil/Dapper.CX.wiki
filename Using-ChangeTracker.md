@@ -16,6 +16,10 @@ You can go a step further and log `ChangeTracker<T>` instances to keep a persist
 
 ## Using Dapper.CX.ChangeTracking
 
+**Note:** I've retired this package, and am working on new documentation for using the `[TrackChanges]` attribute
+
+---
+
 [![Nuget](https://img.shields.io/nuget/v/Dapper.CX.ChangeTracking)](https://www.nuget.org/packages/Dapper.CX.ChangeTracking/)
 
 To log changes in your database to a table, install package [Dapper.CX.ChangeTracking](https://www.nuget.org/packages/Dapper.CX.ChangeTracking), and use [LoggedChangeTracker](https://github.com/adamfoneil/Dapper.CX/blob/master/Dapper.CX.ChangeTracking/LoggedChangeTracker.cs) instead of the regular `ChangeTracker<T>`. The first time you use `LoggedChangeTracker<T>` it will create two tables in your database under a `changes` schema: [RowVersion](https://github.com/adamfoneil/Dapper.CX/blob/master/Dapper.CX.ChangeTracking/Models/RowVersion.cs) and [ColumnHistory](https://github.com/adamfoneil/Dapper.CX/blob/master/Dapper.CX.ChangeTracking/Models/ColumnHistory.cs).
