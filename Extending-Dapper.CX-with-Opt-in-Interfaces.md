@@ -1,0 +1,17 @@
+There are a number of [interfaces](https://github.com/adamfoneil/Models/tree/master/Models/Interfaces) you can implement on your model classes that enable a lot of functionality typically needed in enterprise applications. These interfaces come from my [AO.Models](https://github.com/adamfoneil/models) project. This is a separate package so you can add these to your model project without adding a Dapper dependency.
+
+- [IAudit](https://github.com/adamfoneil/Models/blob/master/Models/Interfaces/IAudit.cs) provides a way to record user and timestamps on records. Example: [SampleApp.Models.Conventions.BaseTable](https://github.com/adamfoneil/Dapper.CX/blob/master/SampleApp.Models/Conventions/BaseTable.cs#L34)
+
+- [ICustomGet](https://github.com/adamfoneil/Models/blob/master/Models/Interfaces/ICustomGet.cs) lets you inject a custom FROM and WHERE clause in your `Get` operations.
+
+- [IDbSaveable](https://github.com/adamfoneil/Models/blob/master/Models/Interfaces/IDbSaveable.cs) used internally to support the change tracking feature on [LoggedChangeTracker](https://github.com/adamfoneil/Dapper.CX/blob/master/Dapper.CX.Base/Classes/LoggedChangeTracker.cs#L34). You can use it as a general-purpose way to make any object able to be stored in a database.
+
+- [IGetRelated](https://github.com/adamfoneil/Models/blob/master/Models/Interfaces/IGetRelated.cs) lets you perform additional gets or queries related to a row. Example: [BlazorServerDemo.Models.WorkItem](https://github.com/adamfoneil/BlazorServerDemo/blob/master/Models/WorkItem_ext.cs#L18)
+
+- [IPermission](https://github.com/adamfoneil/Models/blob/master/Models/Interfaces/IPermission.cs) provides a way to implement permission checks for get, delete, and save operations.
+
+- [ISqlObjectCreator](https://github.com/adamfoneil/Models/blob/master/Models/Interfaces/ISqlObjectCreator.cs) used internally to enable change tracking feature to create tables it needs during [Startup.AddChangeTracking](https://github.com/adamfoneil/Dapper.CX/blob/master/Dapper.CX.SqlServer.AspNetCore/CrudServiceExtensions.cs#L55). You can use as a general-purpose way to make any object emit SQL DDL create statements.
+
+- [ITenantIsolated&lt;T&gt;](https://github.com/adamfoneil/Models/blob/master/Models/Interfaces/ITenantIsolated.cs)
+
+## Roadmap
