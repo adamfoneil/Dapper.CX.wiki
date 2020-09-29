@@ -12,6 +12,6 @@ There are a number of [interfaces](https://github.com/adamfoneil/Models/tree/mas
 
 - [ISqlObjectCreator](https://github.com/adamfoneil/Models/blob/master/Models/Interfaces/ISqlObjectCreator.cs) used internally to enable change tracking feature to create tables it needs during [Startup.AddChangeTracking](https://github.com/adamfoneil/Dapper.CX/blob/master/Dapper.CX.SqlServer.AspNetCore/CrudServiceExtensions.cs#L55). You can use as a general-purpose way to make any object emit SQL DDL create statements.
 
-- [ITenantIsolated&lt;T&gt;](https://github.com/adamfoneil/Models/blob/master/Models/Interfaces/ITenantIsolated.cs)
+- [ITenantIsolated&lt;T&gt;](https://github.com/adamfoneil/Models/blob/master/Models/Interfaces/ITenantIsolated.cs) used in conjunction with `ITenantUser&lt;T&gt;` to assure tenant isolation in multi-tenant apps. Implement `ITenantIsolated&lt;T&gt;` on your model classes and `ITenantUser&lt;T&gt;` on your user profile class, and Dapper.CX will compare the the tenant Id values during Get and Save operations, and throw an exception if a user attempts to modify or access a row belonging to a different tenant. Example: [SampleApp.Models.UserProfile](https://github.com/adamfoneil/Dapper.CX/blob/code-samples/SampleApp.Services/Models/UserProfile_ext.cs#L20) and [SampleApp.Models.Item](https://github.com/adamfoneil/Dapper.CX/blob/code-samples/SampleApp.Services/Models/Item_ext.cs#L15).
 
 ## Roadmap
