@@ -48,16 +48,22 @@ Here, I use a read-only property `Data` as the accessor for all CRUD operations.
 # Extension Methods
 There are several extension methods defined [here](https://github.com/adamfoneil/Dapper.CX/blob/master/Dapper.CX.SqlServer.AspNetCore/Extensions/DapperCXExtensions.cs):
 
-- Task\<RedirectResult\> [SaveAndRedirectAsync](https://github.com/adamfoneil/Dapper.CX/blob/master/Dapper.CX.SqlServer.AspNetCore/Extensions/DapperCXExtensions.cs#L15)<TModel>
+- Task\<RedirectResult\> [SaveAndRedirectAsync](https://github.com/adamfoneil/Dapper.CX/blob/master/Dapper.CX.SqlServer.AspNetCore/Extensions/DapperCXExtensions.cs#L17)<TModel>
  (this DapperCX<TIdentity, TUser> crudService, TModel model, Func<TModel, Exception, RedirectResult> redirect, [ ChangeTracker<TModel> changeTracker ], [ Action<TModel> beforeSave ], [ Func<TModel, Task> onSuccess ], [ Func<TModel, Exception, Task> onException ])
-- Task\<IEnumerable\<TResult\>\> [QueryAsync](https://github.com/adamfoneil/Dapper.CX/blob/master/Dapper.CX.SqlServer.AspNetCore/Extensions/DapperCXExtensions.cs#L35)
+- Task\<RedirectResult\> [DeleteAndRedirectAsync](https://github.com/adamfoneil/Dapper.CX/blob/master/Dapper.CX.SqlServer.AspNetCore/Extensions/DapperCXExtensions.cs#L37)<TIdentity>
+ (this DapperCX<TIdentity, TUser> crudService, TIdentity id, Func<TModel, Exception, RedirectResult> redirect, [ Func<TModel, Task> onSuccess ], [ Func<TModel, Exception, Task> onException ])
+- Task\<RedirectResult\> [DeleteAndRedirectAsync](https://github.com/adamfoneil/Dapper.CX/blob/master/Dapper.CX.SqlServer.AspNetCore/Extensions/DapperCXExtensions.cs#L56)<TIdentity>
+ (this DapperCX<TIdentity, TUser> crudService, TIdentity id, string redirect)
+- Task\<IEnumerable\<TResult\>\> [QueryAsync](https://github.com/adamfoneil/Dapper.CX/blob/master/Dapper.CX.SqlServer.AspNetCore/Extensions/DapperCXExtensions.cs#L63)
  (this DapperCX<TIdentity, TUser> crudService, Query<TResult> query)
-- Task\<TResult\> [QuerySingleAsync](https://github.com/adamfoneil/Dapper.CX/blob/master/Dapper.CX.SqlServer.AspNetCore/Extensions/DapperCXExtensions.cs#L45)
+- Task\<TResult\> [QuerySingleAsync](https://github.com/adamfoneil/Dapper.CX/blob/master/Dapper.CX.SqlServer.AspNetCore/Extensions/DapperCXExtensions.cs#L73)
  (this DapperCX<TIdentity, TUser> crudService, Query<TResult> query)
-- Task\<TResult\> [QuerySingleOrDefaultAsync](https://github.com/adamfoneil/Dapper.CX/blob/master/Dapper.CX.SqlServer.AspNetCore/Extensions/DapperCXExtensions.cs#L55)
+- Task\<TResult\> [QuerySingleOrDefaultAsync](https://github.com/adamfoneil/Dapper.CX/blob/master/Dapper.CX.SqlServer.AspNetCore/Extensions/DapperCXExtensions.cs#L83)
  (this DapperCX<TIdentity, TUser> crudService, Query<TResult> query)
-- Task\<SelectList\> [QuerySelectListAsync](https://github.com/adamfoneil/Dapper.CX/blob/master/Dapper.CX.SqlServer.AspNetCore/Extensions/DapperCXExtensions.cs#L65)
+- Task\<SelectList\> [QuerySelectListAsync](https://github.com/adamfoneil/Dapper.CX/blob/master/Dapper.CX.SqlServer.AspNetCore/Extensions/DapperCXExtensions.cs#L93)
  (this DapperCX<TIdentity, TUser> crudService, Query<SelectListItem> query, [ object selectedValue ])
+- Task\<SelectList\> [QuerySelectListAsync](https://github.com/adamfoneil/Dapper.CX/blob/master/Dapper.CX.SqlServer.AspNetCore/Extensions/DapperCXExtensions.cs#L103)
+ (this DapperCX<TIdentity, TUser> crudService, [SelectListQuery](https://github.com/adamfoneil/Dapper.CX/blob/master/Dapper.CX.SqlServer.AspNetCore/Classes/SelectListQuery.cs#L9) query, [ object selectedValue ])
 
 # More Examples
 - [Items page backend](https://github.com/adamfoneil/Dapper.CX/blob/master/SampleApp.RazorPages/Pages/Items.cshtml.cs), [Razor](https://github.com/adamfoneil/Dapper.CX/blob/master/SampleApp.RazorPages/Pages/Items.cshtml)
