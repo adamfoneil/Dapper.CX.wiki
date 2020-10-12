@@ -18,7 +18,7 @@ services
     .AddClaimsPrincipalFactory<UserProfileClaimsFactory>();
 ```
 
-5. Use the [AddDapperCX](https://github.com/adamfoneil/Dapper.CX/blob/master/Dapper.CX.SqlServer.AspNetCore/CrudServiceExtensions.cs#L18) extension method in your application startup, like this [example](https://github.com/adamfoneil/Dapper.CX/blob/master/SampleApp.RazorPages/Startup.cs#L36-L39):
+5. Use the [AddDapperCX](https://github.com/adamfoneil/Dapper.CX/blob/master/Dapper.CX.SqlServer.AspNetCore/CrudServiceExtensions.cs#L18) extension method in your application startup, like this [example](https://github.com/adamfoneil/Dapper.CX/blob/master/SampleApp.RazorPages/Startup.cs#L37-L40):
 
 ```csharp
 services.AddDapperCX(
