@@ -1,6 +1,6 @@
 [![Nuget](https://img.shields.io/nuget/v/Dapper.CX.SqlServer.AspNetCore?label=AspNetCore)](https://www.nuget.org/packages/Dapper.CX.SqlServer.AspNetCore/)
 
-# User Profile Integration
+# Local user account integration
 Most of the work setting up Dapper.CX for use with dependency injection involves creating components that allow ASP.NET Identity to integrate with your user profile model class in a scalable way. Just about any application you create will require authentication, and you'll have a model class in your application that represents users. What you want to avoid, however, is querying the user profile model from your database with every page view. A more scalable solution is to query user properties once during login, and to capture the profile data as a set of [Claims](https://docs.microsoft.com/en-us/aspnet/core/security/authorization/claims?view=aspnetcore-3.1). In turn, Dapper.CX converts these Claims into your user profile model so you have strong-typed access to user profile data at all times. The procedure outlined below describes how to enable your user profile model properties to get this working. Examples below come from the [SampleApp](https://github.com/adamfoneil/Dapper.CX/tree/master/SampleApp.RazorPages) in this repo:
 
 1. Add a model class to your project that implements [IUserBase](https://github.com/adamfoneil/Models/blob/master/Models/Interfaces/IUserBase.cs). Example: [UserProfile](https://github.com/adamfoneil/Dapper.CX/blob/master/SampleApp.Models/UserProfile.cs).
@@ -44,6 +44,67 @@ public class BasePageModel : PageModel
 ```
 
 Here, I use a read-only property `Data` as the accessor for all CRUD operations. The [DapperCX](https://github.com/adamfoneil/Dapper.CX/blob/master/Dapper.CX.SqlServer/Services/DapperCX.cs) class derives from [SqlCrudService](https://github.com/adamfoneil/Dapper.CX/blob/master/Dapper.CX.Base/Abstract/SqlCrudService.cs). CRUD method reference is [here](https://github.com/adamfoneil/Dapper.CX/wiki/SqlCrudService-reference).
+
+# Using `ISession` and `IGetUser<TUser>`
+If you're using `ISession` in your application, another way to use DapperCX with user profile integration is to 
+
+- implement [IGetUser](https://github.com/adamfoneil/Dapper.CX/blob/master/Dapper.CX.Base/Interfaces/IGetUser.cs) and add your implementation to your service collection like this. In this example `GetUser` is the implementation class, shown next.
+
+```csharp
+services.AddScoped<IGetUser<User>>((sp) =>
+{
+	var http = sp.GetRequiredService<IHttpContextAccessor>();
+	return new GetUser(http.HttpContext.Session, connectionString);
+});
+```
+Here's a sample implementation of `GetUser` -- this is what I'm using at the time of this writing with a private repo.
+
+```csharp
+public class GetUser : IGetUser<User>
+{
+	private readonly ISession _session;
+	private readonly string _connectionString;
+
+	private const string profile = "UserProfile";
+
+	public GetUser(ISession session, string connectionString)
+	{
+		_session = session;
+		_connectionString = connectionString;
+	}
+
+	public User Get(string userName)
+	{
+		string json;
+
+		if (_session.TryGetValue(profile, out byte[] data))
+		{
+			json = Encoding.UTF8.GetString(data);                
+		}
+		else
+		{
+			User user;
+			using (var cn = new SqlConnection(_connectionString))
+			{
+				user = cn.GetWhere<User>(new { emailAddress = userName });
+				//todo: create user if not found
+			}
+
+			json = JsonSerializer.Serialize(user);
+			_session.Set(profile, Encoding.UTF8.GetBytes(json));
+		}
+
+		return JsonSerializer.Deserialize<User>(json);
+	}
+}
+```
+
+- use [this overload](https://github.com/adamfoneil/Dapper.CX/blob/master/Dapper.CX.SqlServer.AspNetCore/CrudServiceExtensions.cs#L42) when adding DapperCX to your service collection, like this. In this example `User` is the model class type with user profile data.
+
+```csharp
+services.AddDapperCX<int, User>(connectionString, (value) => Convert.ToInt32(value));
+```
+In this approach, you get efficient user profile access throughout your application wherever you inject the `DapperCX` service, and all your crud operations are tracked by user.
 
 # Extension Methods
 There are several extension methods defined [here](https://github.com/adamfoneil/Dapper.CX/blob/master/Dapper.CX.SqlServer.AspNetCore/Extensions/DapperCXExtensions.cs):
