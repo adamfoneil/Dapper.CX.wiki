@@ -94,8 +94,13 @@ public class GetUser : IGetUser<User>
 ```csharp
 services.AddDapperCX<int, User>(connectionString, (value) => Convert.ToInt32(value));
 ```
-In this approach, you get efficient user profile access throughout your application wherever you inject the `DapperCX` service, and all your crud operations are tracked by user.
+In this approach, you get efficient user profile access throughout your application wherever you inject the `DapperCX` service, and you have access to the [User](https://github.com/adamfoneil/Dapper.CX/blob/master/Dapper.CX.Base/Abstract/SqlCrudService.cs#L26) property of the DapperCX service.
 
+Injecting the DapperCX service in this usage looks like this, assuming the user model class is `User`:
+
+```csharp
+@inject DapperCX<int, User> Data
+```
 
 # Integration with Claims
 Most of the work setting up Dapper.CX for use with dependency injection involves creating components that allow ASP.NET Identity to integrate with your user profile model class in a scalable way. Just about any application you create will require authentication, and you'll have a model class in your application that represents users. What you want to avoid, however, is querying the user profile model from your database with every page view. A more scalable solution is to query user properties once during login, and to capture the profile data as a set of [Claims](https://docs.microsoft.com/en-us/aspnet/core/security/authorization/claims?view=aspnetcore-3.1). In turn, Dapper.CX converts these Claims into your user profile model so you have strong-typed access to user profile data at all times. The procedure outlined below describes how to enable your user profile model properties to get this working. Examples below come from the [SampleApp](https://github.com/adamfoneil/Dapper.CX/tree/master/SampleApp.RazorPages) in this repo:
