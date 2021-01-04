@@ -1,52 +1,42 @@
 [![Nuget](https://img.shields.io/nuget/v/Dapper.CX.SqlServer.AspNetCore?label=AspNetCore)](https://www.nuget.org/packages/Dapper.CX.SqlServer.AspNetCore/)
 
-# Local user account integration
-Most of the work setting up Dapper.CX for use with dependency injection involves creating components that allow ASP.NET Identity to integrate with your user profile model class in a scalable way. Just about any application you create will require authentication, and you'll have a model class in your application that represents users. What you want to avoid, however, is querying the user profile model from your database with every page view. A more scalable solution is to query user properties once during login, and to capture the profile data as a set of [Claims](https://docs.microsoft.com/en-us/aspnet/core/security/authorization/claims?view=aspnetcore-3.1). In turn, Dapper.CX converts these Claims into your user profile model so you have strong-typed access to user profile data at all times. The procedure outlined below describes how to enable your user profile model properties to get this working. Examples below come from the [SampleApp](https://github.com/adamfoneil/Dapper.CX/tree/master/SampleApp.RazorPages) in this repo:
+This topic describes a couple ways to use Dapper.CX with dependency injection in ASP.NET Core. You can also use Dapper.CX as a set of `IDbConnection` [extension methods](https://github.com/adamfoneil/Dapper.CX/wiki/Using-Dapper.CX-Extension-Methods).
 
-1. Add a model class to your project that implements [IUserBase](https://github.com/adamfoneil/Models/blob/master/Models/Interfaces/IUserBase.cs). Example: [UserProfile](https://github.com/adamfoneil/Dapper.CX/blob/master/SampleApp.Models/UserProfile.cs).
+In all use cases below, install NuGet package [Dapper.CX.SqlServer.AspNetCore](https://www.nuget.org/packages/Dapper.CX.SqlServer.AspNetCore/) in your application project first.
 
-2. Add NuGet package **Dapper.CX.SqlServer.AspNetCore** to your project.
-
-3. Add a service to your project that derives from abstract class [DbUserClaimsConverter\<TUser\>](https://github.com/adamfoneil/Dapper.CX/blob/master/Dapper.CX.SqlServer.AspNetCore/Services/DbUserClaimsConverter.cs). This used to convert your user profile model class to a set of claims that map onto it. Example: [UserProfileClaimsConverter](https://github.com/adamfoneil/Dapper.CX/blob/master/SampleApp.RazorPages/Services/UserProfileClaimsConverter.cs)
-
-4. Add a service to your project that derives from [DbUserClaimsFactory\<TUser\>](https://github.com/adamfoneil/Dapper.CX/blob/master/Dapper.CX.SqlServer.AspNetCore/Services/DbUserClaimsFactory.cs). Example: [UserProfileClaimsFactory](https://github.com/adamfoneil/Dapper.CX/blob/master/SampleApp.RazorPages/Services/UserProfileClaimsFactory.cs). This is used when adding identity during your application startup. This uses the `DbUserclaimsFactory<TUser>` class you created in step 3, and allows Identity to generate your desired claims when users log in. See [example](https://github.com/adamfoneil/Dapper.CX/blob/master/SampleApp.RazorPages/Startup.cs#L32-L35):
+# The Simplest Case
+During `Startup` you add the DapperCX service with a connection string and a delegate for converting `SELECT SCOPE_IDENTITY()` to your entity identity type. This example uses `int` Id types and a connection string retrieved from configuration:
 
 ```csharp
-services
-    .AddDefaultIdentity<IdentityUser>(options => options.SignIn.RequireConfirmedAccount = true)
-    .AddEntityFrameworkStores<ApplicationDbContext>()
-    .AddClaimsPrincipalFactory<UserProfileClaimsFactory>();
-```
-
-5. Use the [AddDapperCX](https://github.com/adamfoneil/Dapper.CX/blob/master/Dapper.CX.SqlServer.AspNetCore/CrudServiceExtensions.cs#L18) extension method in your application startup, like this [example](https://github.com/adamfoneil/Dapper.CX/blob/master/SampleApp.RazorPages/Startup.cs#L37-L40):
-
-```csharp
-services.AddDapperCX(
-    connectionString, 
-    (id) => Convert.ToInt32(id), 
-    () => new UserProfileClaimsConverter(connectionString));
-```
-
-The `AddDapperCX` extension method accepts a database connection string, a delegate that returns your identity column type of choice (-- currently `int` and `long` are supported), and lastly a factory that instantiates your `DbUserClaimsConverter<TUser>` that you created in step 3 above.
-
-Now, you can inject the Dapper.CX `SqlServerCrudService<TIdentity, TUser>` into your pages or components as per this [example](https://github.com/adamfoneil/Dapper.CX/blob/master/SampleApp.RazorPages/BasePageModel.cs#L13).
-
-```csharp
-public class BasePageModel : PageModel
+public void ConfigureServices(IServiceCollection services)
 {
-    public BasePageModel(DapperCX<int, UserProfile> data)
-    {
-        Data = data;
-    }
-
-    public DapperCX<int, UserProfile> Data { get; }
+    var connectionString = Configuration.GetConnectionString("Default");
+    services.AddDapperCX(connectionString, (value) => Convert.ToInt32(value));
 }
 ```
+Now, in your pages or controllers, you'd inject it like this:
 
-Here, I use a read-only property `Data` as the accessor for all CRUD operations. The [DapperCX](https://github.com/adamfoneil/Dapper.CX/blob/master/Dapper.CX.SqlServer/Services/DapperCX.cs) class derives from [SqlCrudService](https://github.com/adamfoneil/Dapper.CX/blob/master/Dapper.CX.Base/Abstract/SqlCrudService.cs). CRUD method reference is [here](https://github.com/adamfoneil/Dapper.CX/wiki/SqlCrudService-reference).
+```csharp
+public class SampleController : Controller
+{
+    private readonly DapperCX<int> _data;
 
-# Using `ISession` and `IGetUser<TUser>`
-If you're using `ISession` in your application, another way to use DapperCX with user profile integration is to 
+    public SampleController(DapperCX<int> data)
+    {
+        _data = data;
+    }
+}
+```
+In your Razor pages or Blazor components, you'd inject it like this:
+```csharp
+@inject DapperCX<int> Data
+```
+Now you have access to all DapperCX [methods](https://github.com/adamfoneil/Dapper.CX/wiki/SqlCrudService-reference) but without the `User` access.
+
+# Integrating User Profile data with `ISession`
+Most applications will have authentication and need to track crud operations by user. You can add your user profile model to DapperCX so that rows are updated with user and timestamps as needed. You can also validate tenant isolation and apply application-level permission logic. To use this, your user profile model class must implement `IUserBase`. (This is part of the [AO.Models](https://www.nuget.org/packages/AO.Models) package, and is installed as a Dapper.CX dependency.)
+
+When using `ISession` in your application, here's how to use it with Dapper.CX:
 
 - implement [IGetUser](https://github.com/adamfoneil/Dapper.CX/blob/master/Dapper.CX.Base/Interfaces/IGetUser.cs) and add your implementation to your service collection like this. In this example `GetUser` is the implementation class, shown next.
 
@@ -105,6 +95,55 @@ public class GetUser : IGetUser<User>
 services.AddDapperCX<int, User>(connectionString, (value) => Convert.ToInt32(value));
 ```
 In this approach, you get efficient user profile access throughout your application wherever you inject the `DapperCX` service, and all your crud operations are tracked by user.
+
+
+# Integration with Claims
+Most of the work setting up Dapper.CX for use with dependency injection involves creating components that allow ASP.NET Identity to integrate with your user profile model class in a scalable way. Just about any application you create will require authentication, and you'll have a model class in your application that represents users. What you want to avoid, however, is querying the user profile model from your database with every page view. A more scalable solution is to query user properties once during login, and to capture the profile data as a set of [Claims](https://docs.microsoft.com/en-us/aspnet/core/security/authorization/claims?view=aspnetcore-3.1). In turn, Dapper.CX converts these Claims into your user profile model so you have strong-typed access to user profile data at all times. The procedure outlined below describes how to enable your user profile model properties to get this working. Examples below come from the [SampleApp](https://github.com/adamfoneil/Dapper.CX/tree/master/SampleApp.RazorPages) in this repo:
+
+1. Add a model class to your project that implements [IUserBase](https://github.com/adamfoneil/Models/blob/master/Models/Interfaces/IUserBase.cs). Example: [UserProfile](https://github.com/adamfoneil/Dapper.CX/blob/master/SampleApp.Models/UserProfile.cs).
+
+2. Add NuGet package **Dapper.CX.SqlServer.AspNetCore** to your project.
+
+3. Add a service to your project that derives from abstract class [DbUserClaimsConverter\<TUser\>](https://github.com/adamfoneil/Dapper.CX/blob/master/Dapper.CX.SqlServer.AspNetCore/Services/DbUserClaimsConverter.cs). This used to convert your user profile model class to a set of claims that map onto it. Example: [UserProfileClaimsConverter](https://github.com/adamfoneil/Dapper.CX/blob/master/SampleApp.RazorPages/Services/UserProfileClaimsConverter.cs)
+
+4. Add a service to your project that derives from [DbUserClaimsFactory\<TUser\>](https://github.com/adamfoneil/Dapper.CX/blob/master/Dapper.CX.SqlServer.AspNetCore/Services/DbUserClaimsFactory.cs). Example: [UserProfileClaimsFactory](https://github.com/adamfoneil/Dapper.CX/blob/master/SampleApp.RazorPages/Services/UserProfileClaimsFactory.cs). This is used when adding identity during your application startup. This uses the `DbUserclaimsFactory<TUser>` class you created in step 3, and allows Identity to generate your desired claims when users log in. See [example](https://github.com/adamfoneil/Dapper.CX/blob/master/SampleApp.RazorPages/Startup.cs#L32-L35):
+
+```csharp
+services
+    .AddDefaultIdentity<IdentityUser>(options => options.SignIn.RequireConfirmedAccount = true)
+    .AddEntityFrameworkStores<ApplicationDbContext>()
+    .AddClaimsPrincipalFactory<UserProfileClaimsFactory>();
+```
+
+5. Use the [AddDapperCX](https://github.com/adamfoneil/Dapper.CX/blob/master/Dapper.CX.SqlServer.AspNetCore/CrudServiceExtensions.cs#L18) extension method in your application startup, like this [example](https://github.com/adamfoneil/Dapper.CX/blob/master/SampleApp.RazorPages/Startup.cs#L37-L40):
+
+```csharp
+services.AddDapperCX(
+    connectionString, 
+    (id) => Convert.ToInt32(id), 
+    () => new UserProfileClaimsConverter(connectionString));
+```
+
+The `AddDapperCX` extension method accepts a database connection string, a delegate that returns your identity column type of choice (-- currently `int` and `long` are supported), and lastly a factory that instantiates your `DbUserClaimsConverter<TUser>` that you created in step 3 above.
+
+Now, you can inject the Dapper.CX `SqlServerCrudService<TIdentity, TUser>` into your pages or components as per this [example](https://github.com/adamfoneil/Dapper.CX/blob/master/SampleApp.RazorPages/BasePageModel.cs#L13).
+
+```csharp
+public class BasePageModel : PageModel
+{
+    public BasePageModel(DapperCX<int, UserProfile> data)
+    {
+        Data = data;
+    }
+
+    public DapperCX<int, UserProfile> Data { get; }
+}
+```
+
+Here, I use a read-only property `Data` as the accessor for all CRUD operations. The [DapperCX](https://github.com/adamfoneil/Dapper.CX/blob/master/Dapper.CX.SqlServer/Services/DapperCX.cs) class derives from [SqlCrudService](https://github.com/adamfoneil/Dapper.CX/blob/master/Dapper.CX.Base/Abstract/SqlCrudService.cs). CRUD method reference is [here](https://github.com/adamfoneil/Dapper.CX/wiki/SqlCrudService-reference).
+
+# Using `ISession` and `IGetUser<TUser>`
+
 
 # Extension Methods
 There are several extension methods defined [here](https://github.com/adamfoneil/Dapper.CX/blob/master/Dapper.CX.SqlServer.AspNetCore/Extensions/DapperCXExtensions.cs):
