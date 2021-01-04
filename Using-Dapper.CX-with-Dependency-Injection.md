@@ -34,13 +34,13 @@ In your Razor pages or Blazor components, you'd inject it like this:
 Now you have access to all DapperCX [methods](https://github.com/adamfoneil/Dapper.CX/wiki/SqlCrudService-reference) but without the `User` access.
 
 # Integrating User Profile data with `ISession`
-Most applications will have authentication and need to track crud operations by user. You can add your user profile model to DapperCX so that rows are updated with user and timestamps as needed. You can also validate tenant isolation and apply application-level permission logic. To use this, your user profile model class must implement `IUserBase`. (This is part of the [AO.Models](https://www.nuget.org/packages/AO.Models) package, and is installed as a Dapper.CX dependency.)
+Most applications will have authentication and need to track crud operations by user in some way. You can add your user profile model to DapperCX so that rows are updated with user and timestamps as needed. You can also validate tenant isolation and apply application-level permission logic. Here's how to add your user profile class to DapperCX:
 
-When using `ISession` in your application, here's how to use it with Dapper.CX:
-
-- implement [IGetUser](https://github.com/adamfoneil/Dapper.CX/blob/master/Dapper.CX.Base/Interfaces/IGetUser.cs) and add your implementation to your service collection like this. In this example `GetUser` is the implementation class, shown next.
+- implement [IGetUser\<T\>](https://github.com/adamfoneil/Dapper.CX/blob/master/Dapper.CX.Base/Interfaces/IGetUser.cs) and add your implementation to your service collection as shown below. `T` represents your user model class in your application. Your `T` class must implement `IUserBase`, which is part of the [AO.Models](https://www.nuget.org/packages/AO.Models) package. It's installed automatically as a Dapper.CX dependency. In this example `GetUser` is the implementation class, shown next.
 
 ```csharp
+services.AddHttpContextAccessor();
+services.AddSession();
 services.AddScoped<IGetUser<User>>((sp) =>
 {
 	var http = sp.GetRequiredService<IHttpContextAccessor>();
