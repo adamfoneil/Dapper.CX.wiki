@@ -5,3 +5,5 @@ In a multi-tenant system, different groups of users access partitions or slices 
 - On models that you need to secure by `TenantId`, implement [ITenantIsolated](https://github.com/adamfoneil/Models/blob/master/Models/Interfaces/ITenantIsolated.cs).
 
 When you implement both interfaces and use the [DapperCX](https://github.com/adamfoneil/Dapper.CX/blob/master/Dapper.CX.SqlServer/Services/DapperCX.cs) crud service or [extension methods](https://github.com/adamfoneil/Dapper.CX/tree/master/Dapper.CX.SqlServer/Extensions), then all async crud operations -- gets, inserts, updates, and deletes -- are funneled through private method [VerifyTenantIsolation](https://github.com/adamfoneil/Dapper.CX/blob/master/Dapper.CX.Base/Abstract/SqlCrudProvider.cs#L420). If the user attempting an action does not have the same `TenantId` as the row being affected, then an exception is thrown.
+
+Note that the [synchronous](https://github.com/adamfoneil/Dapper.CX/blob/master/Dapper.CX.Base/Abstract/SqlCrudProvider_Sync.cs) crud methods don't make use of this, however, so don't rely on these interfaces during synchronous Dapper.CX calls.
