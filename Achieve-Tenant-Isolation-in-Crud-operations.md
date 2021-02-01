@@ -1,4 +1,4 @@
-In a multi-tenant system, different groups of users access partitions or slices of the same underlying database. In such systems, it's critical that one tenant -- that is, a group of users from one company, team, or organization -- cannot query or modify data belonging to another tenant.
+In a multi-tenant system, different groups of users access partitions or slices of the same underlying, shared database. In such systems, it's critical that one tenant -- that is, a group of users from one company, team, or organization -- cannot query or modify data belonging to another tenant.
 
 There are two interfaces you can implement on your model classes that make this easy to achieve with Dapper.CX. Note that this prevents accidental or malicious *cross-tenant* actions, but does not prevent *self-destructive* actions within one's own tenant scope.
 
