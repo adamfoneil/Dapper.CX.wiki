@@ -31,7 +31,7 @@ In your Razor pages or Blazor components, you'd inject it like this:
 ```csharp
 @inject DapperCX<int> Data
 ```
-Now you have access to all DapperCX [methods](https://github.com/adamfoneil/Dapper.CX/wiki/SqlCrudService-reference) but without the `User` access.
+Now you have access to all DapperCX [methods](https://github.com/adamfoneil/Dapper.CX/wiki/SqlCrudService-reference) but without the `User` access. We'll address that in the next example.
 
 # User Profile Integration with `ISession`
 Most applications will have authentication and need to track crud operations by user in some way. You can add your user profile model to DapperCX so that the [User](https://github.com/adamfoneil/Dapper.CX/blob/master/Dapper.CX.Base/Abstract/SqlCrudService.cs#L26) property is automatically populated with info about the current user. Once you have that, there's a lot of functionality you can opt into via several [interfaces](https://github.com/adamfoneil/Dapper.CX/wiki/Extending-Dapper.CX-with-Opt-in-Interfaces). For instance you can make sure rows are updated with user and timestamps, validate tenant isolation, and apply application-level permission logic. Here's how to add your user profile class to DapperCX:
