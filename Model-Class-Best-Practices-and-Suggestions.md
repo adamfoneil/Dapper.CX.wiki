@@ -13,7 +13,7 @@ When using Dapper.CX, here are some practices I recommend. The [SampleApp.Models
 
 ## Primary Keys, Foreign Keys, and Unique Constraints
 
-I use [Model Sync](http://www.aosoftware.net/modelSync.html) to implement my database tables, and it recognizes certain attributes to create primary and foreign keys and unique constraints. The following guidance assumes you're using Model Sync:
+I use [Model Sync](https://aosoftware.net/modelsync/) to implement my database tables, and it recognizes certain attributes to create primary and foreign keys and unique constraints. The following guidance assumes you're using Model Sync:
 
 - Use the `[Key]` attribute (from the standard `System.ComponentModel.DataAnnotations` namespace) on one or more properties to define the model's primary key. Example with composite key: [WorkspaceUser](https://github.com/adamfoneil/Dapper.CX/blob/master/SampleApp.Models/WorkspaceUser.cs). Example with a single property: [Workspace](https://github.com/adamfoneil/Dapper.CX/blob/master/SampleApp.Models/Workspace.cs). If you omit the `[Key]` attribute, then the model's `Id` property or whatever is marked with the `[Identity]` attribute will be the primary key.
 
