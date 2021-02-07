@@ -4,7 +4,7 @@ This topic describes a couple ways to use Dapper.CX with dependency injection in
 
 First, install NuGet package [Dapper.CX.SqlServer.AspNetCore](https://www.nuget.org/packages/Dapper.CX.SqlServer.AspNetCore/) in your application project.
 
-# The Simplest Case
+# The simplest case -- no user integration
 During `Startup` you add the DapperCX service with a connection string and a delegate for converting `SELECT SCOPE_IDENTITY()` to your entity identity type. This example uses `int` Id types and a connection string retrieved from configuration:
 
 ```csharp
