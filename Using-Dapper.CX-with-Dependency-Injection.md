@@ -62,3 +62,21 @@ services.AddDapperCX(
     (id) => Convert.ToInt32(id));
 ```
 The main caveat to bear in mind when using `ISession` like this is in highly permission-sensitive applications. If someone's roles changes, your session storage won't be aware of the change until they log out and back in again. So, you may need to implement a way for admins to force a user to logout, or using `ISession` might not be a good fit for your application.
+
+## Limitations of Roles
+Although you can use a method like `GetAspNetUserWithRoles` to query the roles from the built-in ASP.NET Identity table, this doesn't integrate with the built-in `[Authorize]` attribute nor `AuthorizeView` component in Blazor. That said, you can still implement role-based logic in your applications:
+
+1. On your `TUser` type used with the `AddDapperCX` startup method, implement [IUserBaseWithRoles](https://github.com/adamfoneil/Models/blob/master/Models/Interfaces/IUserBaseWithRoles.cs). Example: [UserProfile](https://github.com/adamfoneil/Dapper.CX/blob/master/SampleApp.Models/UserProfile.cs#L14).
+
+2. `IUserBaseWithRoles` has just one member [Roles](https://github.com/adamfoneil/Dapper.CX/blob/master/SampleApp.Models/UserProfile.cs#L38). I added a helper method [HasRole](https://github.com/adamfoneil/Dapper.CX/blob/master/SampleApp.Models/UserProfile.cs#L42) to make checking for the presence of a role easier.
+
+3. In your `Startup` method in the `AddDapperCX` call, `GetAspNetUserWithRoles` as in this [example](https://github.com/adamfoneil/Dapper.CX/blob/master/SampleApp.RazorPages/Startup.cs#L42).
+
+Now anywhere in your application where `DapperCX` is injected, you can query roles like this Razor page [example](https://github.com/adamfoneil/Dapper.CX/blob/master/SampleApp.RazorPages/Pages/Items.cshtml#L13-L16):
+
+```csharp
+@if (Model.Data.User.HasRole("Admin"))
+{
+    <p>I have the <code>Admin</code> role!</p>
+}
+```
