@@ -48,6 +48,14 @@ To set the `User` property, use [this overload](https://github.com/adamfoneil/Da
 ```
 You can of course provide your method that returns your `TUser` instance. This would be necessary if you need to initialize users in a way unique to your application.
 
+When your `TUser` type is provided in this way, you inject in components like this:
+
+```csharp
+@inject DapperCX<int, UserProfile> Data
+```
+
+Remember to use your own `TUser` model type. In this example, it's `UserProfile`.
+
 ## Using `ISession` to reduce database traffic
 When you add the DapperCX service, it's a scoped service, meaning it's initialized anew for each HTTP request. When you use a method like `GetAspNetUser` to query the user profile, that query executes with every single page view in your application. This can hurt your app's performance at scale. You can mitigate this by using an `ISession` provider that will fetch user profile from storage you provide.
 
