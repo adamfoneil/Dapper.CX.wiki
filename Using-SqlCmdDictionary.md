@@ -58,7 +58,7 @@ WHERE
     [Id]=@Id
 ```
 ## Merging
-In addition to [InsertAsync](https://github.com/adamosoftware/Dapper.CX/blob/master/Dapper.CX.Base/Abstract/SqlCmdDictionary.cs#L98) and [UpdateAsync](https://github.com/adamosoftware/Dapper.CX/blob/master/Dapper.CX.Base/Abstract/SqlCmdDictionary.cs#L124), SqlCmdDictionary offers a [MergeAsync](https://github.com/adamosoftware/Dapper.CX/blob/master/Dapper.CX.Base/Abstract/SqlCmdDictionary.cs#L132) method to automatically perform an insert or update based on whether a record exists or not. To use this, you must indicate the primary key columns in the table being update by prefixing the columns with a hash sign **#** like this:
+In addition to [InsertAsync](https://github.com/adamosoftware/Dapper.CX/blob/master/Dapper.CX.Base/Abstract/SqlCmdDictionary.cs#L105) and [UpdateAsync](https://github.com/adamosoftware/Dapper.CX/blob/master/Dapper.CX.Base/Abstract/SqlCmdDictionary.cs#L135), SqlCmdDictionary offers a [MergeAsync](https://github.com/adamosoftware/Dapper.CX/blob/master/Dapper.CX.Base/Abstract/SqlCmdDictionary.cs#L143) method to automatically perform an insert or update based on whether a record exists or not. To use this, you must indicate the primary key columns in the table being update by prefixing the columns with a hash sign **#** like this:
 
 ```csharp
 using (var cn = GetConnection())
