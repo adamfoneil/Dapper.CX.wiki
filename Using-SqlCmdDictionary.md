@@ -150,7 +150,7 @@ using (var cn = GetConnection())
 ```
 
 ## SQL Server specific features
-You can initialize a `SqlServerCmd` dictionary from the columns in an existing table with the [FromTableSchemaAsync](https://github.com/adamosoftware/Dapper.CX/blob/master/Dapper.CX.SqlServer/SqlServerCmd.cs#L49) method. This will inspect the specified table for primary key and identity columns.
+You can initialize a `SqlServerCmd` dictionary from the columns in an existing table with the [FromTableSchemaAsync](https://github.com/adamosoftware/Dapper.CX/blob/master/Dapper.CX.SqlServer/SqlServerCmd.cs#L53) method. This will inspect the specified table for primary key and identity columns.
 ```csharp
 using (var cn = GetConnection())
 {
