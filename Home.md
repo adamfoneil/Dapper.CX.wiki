@@ -1,4 +1,7 @@
 # Why Dapper.CX?
+
+**Note** I'm not updating this anymore, and instead am using [Dapper.Repository](https://github.com/adamfoneil/Dapper.Repository)
+
 There are a number of Dapper-based CRUD libraries out there with large communities: [Dapper-Extensions](https://github.com/tmsmith/Dapper-Extensions), [Dapper.FastCRUD](https://github.com/MoonStorm/Dapper.FastCRUD), [Dapper.SimpleCRUD](https://github.com/ericdc1/Dapper.SimpleCRUD), probably others. I made my own because I'm a data access nut from way back, and I have an enduring obsession with this problem space. I really couldn't say whether the world needs another Crud library, I simply enjoy working on this.
 
 One differentiator I believe Dapper.CX has is a [SaveAsync](https://github.com/adamosoftware/Dapper.CX/blob/master/Dapper.CX.Base/Abstract/SqlCrudProvider.cs#L90) method that automatically inserts or updates based on the model state. Dapper.CX has explicit [InsertAsync](https://github.com/adamosoftware/Dapper.CX/blob/master/Dapper.CX.Base/Abstract/SqlCrudProvider.cs#L167) and [UpdateAsync](https://github.com/adamosoftware/Dapper.CX/blob/master/Dapper.CX.Base/Abstract/SqlCrudProvider.cs#L210) methods as well, but other libraries seem to require that you implement the insert-update branching yourself.
